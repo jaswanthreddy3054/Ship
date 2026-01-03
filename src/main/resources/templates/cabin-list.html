@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cabin Reservations (Admin)</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h2>Cabin Reservations (Admin)</h2>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Cruise</th>
+        <th>Cabin Type</th>
+        <th>Booking Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="cabin : ${cabins}">
+        <td th:text="${cabin.reservationId}"></td>
+        <td th:text="${cabin.customerId}"></td>
+        <td th:text="${cabin.cruiseId}"></td>
+        <td th:text="${cabin.cabinType}"></td>
+        <td th:text="${cabin.bookingDate}"></td>
+
+        <!-- STATUS -->
+        <td>
+            <span th:if="${cabin.status != null}"
+                  th:text="${cabin.status}"></span>
+            <span th:if="${cabin.status == null}"
+                  style="color:red;">NOT SET</span>
+        </td>
+
+        <!-- ACTIONS -->
+        <td>
+
+            <!-- SHOW ONLY IF CONFIRMED -->
+            <div th:if="${cabin.status != null and cabin.status == 'CONFIRMED'}">
+
+                <form th:action="@{/admin/cabins/cancel/{id}(id=${cabin.reservationId})}"
+                      method="post" style="display:inline;">
+                    <button type="submit">Cancel</button>
+                </form>
+
+                <form th:action="@{/admin/cabins/complete/{id}(id=${cabin.reservationId})}"
+                      method="post" style="display:inline;">
+                    <button type="submit">Complete</button>
+                </form>
+
+            </div>
+
+            <!-- COMPLETED -->
+            <span th:if="${cabin.status == 'COMPLETED'}"
+                  style="color:green;">Completed</span>
+
+            <!-- CANCELLED -->
+            <span th:if="${cabin.status == 'CANCELLED'}"
+                  style="color:red;">Cancelled</span>
+
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<a href="/admin/dashboard">⬅ Back to Dashboard</a>
+
+</body>
+</html>

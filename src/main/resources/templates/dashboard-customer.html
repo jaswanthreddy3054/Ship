@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<nav class="bg-emerald-700 text-white p-4 flex justify-between">
+    <h1 class="text-xl font-bold">Welcome Customer</h1>
+    <a th:href="@{/logout}">Logout</a>
+</nav>
+
+<div class="p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-semibold text-emerald-700">Browse Cruises</h2>
+        <p>Explore available cruise packages</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-semibold text-emerald-700">Book Cabin</h2>
+        <p>Select cabin type & book</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-semibold text-emerald-700">My Bookings</h2>
+        <p>Track booking status</p>
+    </div>
+
+</div>
+
+</body>
+</html>
